@@ -16,6 +16,48 @@
         }
     </style>
 </head>
+    <script>
+        (function() {
+            const cards = document.querySelectorAll('.team-card');
+            const timers = new WeakMap();
+
+            cards.forEach((card) => {
+                const img = card.querySelector('.team-avatar');
+                if (!img) return;
+
+                const defaultSrc = img.getAttribute('src');
+                const altSrc = card.getAttribute('data-alt-src');
+                const soundSrc = card.getAttribute('data-sound-src');
+                const audio = soundSrc ? new Audio(soundSrc) : null;
+
+                if (audio) {
+                    audio.preload = 'auto';
+                }
+
+                card.addEventListener('click', () => {
+                    if (audio) {
+                        audio.currentTime = 0;
+                        audio.play().catch(() => {});
+                    }
+
+                    if (altSrc) {
+                        img.setAttribute('src', altSrc);
+
+                        if (timers.has(card)) {
+                            clearTimeout(timers.get(card));
+                        }
+
+                        const timeoutId = setTimeout(() => {
+                            img.setAttribute('src', defaultSrc);
+                            timers.delete(card);
+                        }, 1000);
+
+                        timers.set(card, timeoutId);
+                    }
+                });
+            });
+        })();
+    </script>
 <body class="bg-zinc-700 text-white overflow-x-hidden">
 
     <!-- NAV -->
@@ -61,17 +103,34 @@
         </div>
     </section>
 
-    <!-- EQUIPO -->
+<!-- EQUIPO -->
     <section class="py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <h2 class="text-2xl sm:text-4xl font-bold text-center mb-10 sm:mb-12">Our Team</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 max-w-3xl mx-auto text-base sm:text-lg">
-                <div class="bg-zinc-900/80 p-5 rounded-2xl border border-zinc-600/40">
-                    ✧ Kevo I / Kevin J. Brenes
-                </div>
-                <div class="bg-zinc-900/80 p-5 rounded-2xl border border-zinc-600/40">
-                    ✧ Elías "Wonderman"
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto">
+
+                <!-- Miembro 1 -->
+                <button type="button"
+                        data-alt-src="assets/images/kevo-click.png"
+                        data-sound-src="assets/sounds/kevo-sound.mp3"
+                        class="team-card group rounded-2xl p-2 active:scale-95 active:-rotate-1 active:translate-y-0.5 transition-transform duration-150 ease-out flex items-center gap-4 text-left cursor-pointer select-none focus:outline-none">
+                    <img src="assets/images/kevo-normal.png"
+                         alt="Kevo I / Kevin J. Brenes"
+                         class="team-avatar w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 transition-transform duration-150 group-active:scale-105">
+                    <p class="font-bold text-base sm:text-lg text-white group-hover:text-sky-400 transition-colors">✧ Kevo I / Kevin J. Brenes</p>
+                </button>
+
+                <!-- Miembro 2 -->
+                <button type="button"
+                        data-alt-src="assets/images/wonderman-click.png"
+                        data-sound-src="assets/sounds/wonderman-sound.mp3"
+                        class="team-card group rounded-2xl p-2 active:scale-95 active:rotate-1 active:translate-y-0.5 transition-transform duration-150 ease-out flex items-center gap-4 text-left cursor-pointer select-none focus:outline-none">
+                    <img src="assets/images/wonderman-normal.png"
+                         alt='Elías "Wonderman"'
+                         class="team-avatar w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 transition-transform duration-150 group-active:scale-105">
+                    <p class="font-bold text-base sm:text-lg text-white group-hover:text-amber-400 transition-colors">✧ Elías "Wonderman"</p>
+                </button>
+
             </div>
         </div>
     </section>
