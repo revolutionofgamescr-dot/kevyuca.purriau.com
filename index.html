@@ -3,100 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kevyuca</title>
-    
+    <title>KevYuca</title>
+
     <!-- DETECCIÓN AUTOMÁTICA DE IDIOMA -->
     <script>
-        // Ejecutar antes de que cargue la página
         (function() {
             const userLang = navigator.language || navigator.userLanguage || 'en';
             const isSpanish = userLang.startsWith('es');
-            
-            // Si NO es español, redirigir a la versión en inglés
+
             if (!isSpanish) {
-                // Evitar redirección infinita
                 if (!window.location.pathname.startsWith('/en')) {
                     window.location.href = '/en' + window.location.pathname;
                 }
             }
         })();
     </script>
-<meta name="google-site-verification" content="sHJsmC_EDBNW_0L-QPgLCbrx58Ge3Lqi5YWJiXiGISA" />
-    <!-- Resto de tu head (favicon, tailwind, etc.) -->
+
+    <meta name="google-site-verification" content="sHJsmC_EDBNW_0L-QPgLCbrx58Ge3Lqi5YWJiXiGISA" />
     <link rel="icon" type="image/png" href="/favicon.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KevYuca</title>
+    <link rel="apple-touch-icon" href="/favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        .banner { 
-            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), 
-                        url('assets/images/logo-kevyuca.png') center/cover no-repeat; 
+        .banner {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                        url('assets/images/logo-kevyuca.png') center/cover no-repeat;
         }
     </style>
-    <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
 </head>
-<body class="bg-zinc-700 text-white">
+<body class="bg-zinc-700 text-white overflow-x-hidden">
 
     <!-- NAV -->
     <nav class="bg-black/80 backdrop-blur-md fixed w-full z-50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="/" class="flex items-center gap-3">
-                <img src="assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="h-10">
-                <span class="text-2xl font-bold">KEVYUCA</span>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-2">
+            <a href="/" class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <img src="assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="h-8 sm:h-10 w-auto">
+                <span class="text-lg sm:text-2xl font-bold tracking-wide">KEVYUCA</span>
             </a>
-            <div class="flex gap-8 text-lg">
-                <a href="/" class="hover:text-sky-400">Inicio</a>
-                <a href="/kevo-i" class="hover:text-sky-400">Kevo I</a>
-                <a href="/ferrumvelum" class="hover:text-sky-400">Ferrum Velum</a>
+            <div class="flex gap-3 sm:gap-8 text-xs sm:text-lg font-medium">
+                <a href="/" class="hover:text-sky-400 transition whitespace-nowrap">Inicio</a>
+                <a href="/kevo-i" class="hover:text-sky-400 transition whitespace-nowrap">Kevo I</a>
+                <a href="/ferrumvelum" class="hover:text-sky-400 transition whitespace-nowrap">Ferrum Velum</a>
             </div>
         </div>
     </nav>
 
     <!-- BANNER -->
-    <section class="banner h-screen flex items-center justify-center text-center pt-20">
-        <div class="max-w-4xl mx-auto px-6">
-            <img src="assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="mx-auto h-40 mb-8">
-            <h1 class="text-6xl md:text-7xl font-bold mb-6">¡HOLA! Bienvenidos a Kevyuca</h1>
-            <div class="flex flex-col sm:flex-row gap-6 justify-center mt-12">
-                <a href="/kevo-i" class="bg-sky-500 hover:bg-amber-600 text-black font-bold text-2xl px-12 py-6 rounded-2xl transition">Kevo-I</a>
-                <a href="/ferrumvelum" class="bg-white hover:bg-gray-200 text-black font-bold text-2xl px-12 py-6 rounded-2xl transition">Ferrum Velum</a>
+    <section class="banner min-h-screen flex items-center justify-center text-center pt-24 pb-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 w-full">
+            <img src="assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="mx-auto h-24 sm:h-40 w-auto mb-6 sm:mb-8">
+            <h1 class="text-3xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                ¡HOLA! Bienvenidos a Kevyuca
+            </h1>
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center mt-8 sm:mt-12">
+                <a href="/kevo-i" class="bg-sky-500 hover:bg-amber-600 text-black font-bold text-lg sm:text-2xl px-8 sm:px-12 py-4 sm:py-6 rounded-2xl transition">
+                    Kevo-I
+                </a>
+                <a href="/ferrumvelum" class="bg-white hover:bg-gray-200 text-black font-bold text-lg sm:text-2xl px-8 sm:px-12 py-4 sm:py-6 rounded-2xl transition">
+                    Ferrum Velum
+                </a>
             </div>
         </div>
     </section>
 
     <!-- QUÉ ES KEVYUCA -->
-    <section class="py-20 bg-zinc-900">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-8">¿Qué somos?</h2>
-            <p class="text-xl leading-relaxed">
-                Somos una desarrolladora indie en Costa Rica, nos dedicamos a hacer videojuegos!!! :3 Aunque la idea de esta proyecto tiene varios años, hasta recientemente intentamos hacerla seriamente. Esperamos que nuestro futuro contenido les agrade.
+    <section class="py-16 sm:py-20 bg-zinc-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-6 sm:mb-8">¿Qué somos?</h2>
+            <p class="text-base sm:text-xl leading-relaxed text-zinc-200">
+                Somos una desarrolladora indie en Costa Rica, nos dedicamos a hacer videojuegos!!! :3 Aunque la idea de este proyecto tiene varios años, hasta recientemente intentamos hacerla seriamente. Esperamos que nuestro futuro contenido les agrade.
             </p>
         </div>
     </section>
 
     <!-- EQUIPO -->
-    <section class="py-20">
-        <div class="max-w-6xl mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">Nuestro Equipo</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                ✧ Kevo I/Kevin J. BrENES
-                ✧ Elías "Wonderman"
+    <section class="py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="text-2xl sm:text-4xl font-bold text-center mb-10 sm:mb-12">Nuestro Equipo</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 max-w-3xl mx-auto text-base sm:text-lg">
+                <div class="bg-zinc-900/80 p-5 rounded-2xl border border-zinc-600/40">
+                    ✧ Kevo I / Kevin J. Brenes
+                </div>
+                <div class="bg-zinc-900/80 p-5 rounded-2xl border border-zinc-600/40">
+                    ✧ Elías "Wonderman"
+                </div>
             </div>
         </div>
     </section>
 
     <!-- NEWSLETTER -->
-    <section class="py-20 bg-zinc-900">
-        <div class="max-w-xl mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-4">ÚNETE A NUESTRA NEWSLETTER</h2>
-            <p class="mb-8">ES</p>
+    <section class="py-16 sm:py-20 bg-zinc-900">
+        <div class="max-w-xl mx-auto px-4 sm:px-6 text-center">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-4">ÚNETE A NUESTRA NEWSLETTER</h2>
+            <p class="mb-8 text-zinc-300">ES</p>
             <form action="https://formspree.io/f/xjgjbzkl" method="POST" class="flex flex-col sm:flex-row gap-3">
                 <input type="email" name="email" placeholder="tu@email.com" required
-                       class="flex-1 px-6 py-5 bg-zinc-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-                <button type="submit" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-10 py-5 rounded-2xl">
+                       class="w-full flex-1 px-5 py-4 sm:px-6 sm:py-5 bg-zinc-800 rounded-2xl text-base focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <button type="submit" class="w-full sm:w-auto bg-sky-500 hover:bg-sky-600 text-white font-bold px-8 py-4 sm:px-10 sm:py-5 rounded-2xl transition shrink-0">
                     UNIRME :3
                 </button>
             </form>
@@ -105,15 +108,17 @@
 
     <!-- FOOTER -->
     <footer class="bg-black py-12">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex gap-8 text-4xl">
-                <a href="https://x.com/KevYuca" target="_blank" class="hover:text-amber-400"><i class="fab fa-x-twitter"></i></a>
-                <a href="https://www.youtube.com/@KevYuca" target="_blank" class="hover:text-amber-400"><i class="fab fa-youtube"></i></a>
-                <a href="https://kevyuca.itch.io" target="_blank" class="hover:text-amber-400"><i class="fab fa-itch-io"></i></a>
-                <a href="https://www.instagram.com/kevyuca_?igsh=MWlrODFpemtpY3E0aQ==" target="_blank" class="hover:text-amber-400"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.facebook.com/share/1apyASfnvt" target="_blank" class="hover:text-amber-400"><i class="fab fa-facebook"></i></a>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-8 text-2xl sm:text-4xl">
+                <a href="https://x.com/KevYuca" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.youtube.com/@KevYuca" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition"><i class="fab fa-youtube"></i></a>
+                <a href="https://kevyuca.itch.io" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition"><i class="fab fa-itch-io"></i></a>
+                <a href="https://www.instagram.com/kevyuca_?igsh=MWlrODFpemtpY3E0aQ==" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/1apyASfnvt" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition"><i class="fab fa-facebook"></i></a>
             </div>
-            <p class="text-zinc-500">KEVYUCAAAAAAAAAAAAAAAAAAAAAAAAA</p>
+            <p class="text-zinc-500 text-xs sm:text-sm break-all text-center md:text-right max-w-full">
+                KEVYUCAAAAAAAAAAAAAAAAAAAAAAAAA
+            </p>
         </div>
     </footer>
 
