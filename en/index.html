@@ -69,10 +69,10 @@
 
                 <!-- Miembro 1 -->
                 <button type="button"
-                        data-alt-src="assets/images/kevo-click.png"
-                        data-sound-src="assets/sounds/kevo-sound.mp3"
+                        data-alt-src="../assets/images/kevo-click.png"
+                        data-sound-src="../assets/sounds/kevo-sound.mp3"
                         class="team-card group rounded-2xl p-2 active:scale-95 active:-rotate-1 active:translate-y-0.5 transition-transform duration-150 ease-out flex items-center gap-4 text-left cursor-pointer select-none focus:outline-none">
-                    <img src="assets/images/kevo-normal.png"
+                    <img src="../assets/images/kevo-normal.png"
                          alt="Kevo I / Kevin J. Brenes"
                          class="team-avatar w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 transition-transform duration-150 group-active:scale-105">
                     <p class="font-bold text-base sm:text-lg text-white group-hover:text-sky-400 transition-colors">✧ Kevo I / Kevin J. Brenes</p>
@@ -80,10 +80,10 @@
 
                 <!-- Miembro 2 -->
                 <button type="button"
-                        data-alt-src="assets/images/wonderman-click.png"
-                        data-sound-src="assets/sounds/wonderman-sound.mp3"
+                        data-alt-src="../assets/images/wonderman-click.png"
+                        data-sound-src="../assets/sounds/wonderman-sound.mp3"
                         class="team-card group rounded-2xl p-2 active:scale-95 active:rotate-1 active:translate-y-0.5 transition-transform duration-150 ease-out flex items-center gap-4 text-left cursor-pointer select-none focus:outline-none">
-                    <img src="assets/images/wonderman-normal.png"
+                    <img src="../assets/images/wonderman-normal.png"
                          alt='Elías "Wonderman"'
                          class="team-avatar w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 transition-transform duration-150 group-active:scale-105">
                     <p class="font-bold text-base sm:text-lg text-white group-hover:text-amber-400 transition-colors">✧ Elías "Wonderman"</p>
@@ -123,7 +123,7 @@
             </p>
         </div>
     </footer>
-    <script>
+<script>
         (function() {
             const cards = document.querySelectorAll('.team-card');
             const timers = new WeakMap();
@@ -135,30 +135,61 @@
                 const defaultSrc = img.getAttribute('src');
                 const altSrc = card.getAttribute('data-alt-src');
                 const soundSrc = card.getAttribute('data-sound-src');
-                const audio = soundSrc ? new Audio(soundSrc) : null;
 
-                if (audio) {
-                    audio.preload = 'auto';
+                if (altSrc) {
+                    const preloadImg = new Image();
+                    preloadImg.src = altSrc;
                 }
 
                 card.addEventListener('click', () => {
-                    if (audio) {
-                        audio.currentTime = 0;
-                        audio.play().catch(() => {});
+                    if (timers.has(card)) {
+                        clearTimeout(timers.get(card));
+                        timers.delete(card);
                     }
+
+                    const resetCard = () => {
+                        if (altSrc) {
+                            img.setAttribute('src', defaultSrc);
+                        }
+                        card.classList.remove('scale-95', '-rotate-1');
+                        if (timers.has(card)) {
+                            clearTimeout(timers.get(card));
+                            timers.delete(card);
+                        }
+                    };
 
                     if (altSrc) {
                         img.setAttribute('src', altSrc);
+                    }
+                    card.classList.add('scale-95', '-rotate-1');
 
-                        if (timers.has(card)) {
-                            clearTimeout(timers.get(card));
+                    if (soundSrc) {
+                        const audio = new Audio(soundSrc);
+
+                        audio.addEventListener('ended', resetCard);
+
+                        audio.addEventListener('loadedmetadata', () => {
+                            if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                                const durationMs = audio.duration * 1000;
+                                const timeoutId = setTimeout(resetCard, durationMs);
+                                timers.set(card, timeoutId);
+                            }
+                        });
+
+                        audio.play().catch(() => {
+                            // Si el audio no puede reproducirse, vuelve tras 1 segundo
+                            const fallbackId = setTimeout(resetCard, 1000);
+                            timers.set(card, fallbackId);
+                        });
+
+                        // Respaldo por si el navegador ya tenía metadata lista antes de adjuntar el listener
+                        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                            const durationMs = audio.duration * 1000;
+                            const timeoutId = setTimeout(resetCard, durationMs);
+                            timers.set(card, timeoutId);
                         }
-
-                        const timeoutId = setTimeout(() => {
-                            img.setAttribute('src', defaultSrc);
-                            timers.delete(card);
-                        }, 1000);
-
+                    } else {
+                        const timeoutId = setTimeout(resetCard, 1000);
                         timers.set(card, timeoutId);
                     }
                 });
