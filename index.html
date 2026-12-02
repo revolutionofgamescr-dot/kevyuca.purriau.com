@@ -37,48 +37,6 @@
         }
     </style>
 </head>
-    <script>
-        (function() {
-            const cards = document.querySelectorAll('.team-card');
-            const timers = new WeakMap();
-
-            cards.forEach((card) => {
-                const img = card.querySelector('.team-avatar');
-                if (!img) return;
-
-                const defaultSrc = img.getAttribute('src');
-                const altSrc = card.getAttribute('data-alt-src');
-                const soundSrc = card.getAttribute('data-sound-src');
-                const audio = soundSrc ? new Audio(soundSrc) : null;
-
-                if (audio) {
-                    audio.preload = 'auto';
-                }
-
-                card.addEventListener('click', () => {
-                    if (audio) {
-                        audio.currentTime = 0;
-                        audio.play().catch(() => {});
-                    }
-
-                    if (altSrc) {
-                        img.setAttribute('src', altSrc);
-
-                        if (timers.has(card)) {
-                            clearTimeout(timers.get(card));
-                        }
-
-                        const timeoutId = setTimeout(() => {
-                            img.setAttribute('src', defaultSrc);
-                            timers.delete(card);
-                        }, 1000);
-
-                        timers.set(card, timeoutId);
-                    }
-                });
-            });
-        })();
-    </script>
 <body class="bg-zinc-700 text-white overflow-x-hidden">
 
     <!-- NAV -->
@@ -186,6 +144,47 @@
             </p>
         </div>
     </footer>
+    <script>
+        (function() {
+            const cards = document.querySelectorAll('.team-card');
+            const timers = new WeakMap();
 
+            cards.forEach((card) => {
+                const img = card.querySelector('.team-avatar');
+                if (!img) return;
+
+                const defaultSrc = img.getAttribute('src');
+                const altSrc = card.getAttribute('data-alt-src');
+                const soundSrc = card.getAttribute('data-sound-src');
+                const audio = soundSrc ? new Audio(soundSrc) : null;
+
+                if (audio) {
+                    audio.preload = 'auto';
+                }
+
+                card.addEventListener('click', () => {
+                    if (audio) {
+                        audio.currentTime = 0;
+                        audio.play().catch(() => {});
+                    }
+
+                    if (altSrc) {
+                        img.setAttribute('src', altSrc);
+
+                        if (timers.has(card)) {
+                            clearTimeout(timers.get(card));
+                        }
+
+                        const timeoutId = setTimeout(() => {
+                            img.setAttribute('src', defaultSrc);
+                            timers.delete(card);
+                        }, 1000);
+
+                        timers.set(card, timeoutId);
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
