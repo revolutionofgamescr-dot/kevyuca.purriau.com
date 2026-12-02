@@ -7,75 +7,100 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
 </head>
-<body class="bg-zinc-950 text-white">
+<body class="bg-zinc-950 text-white overflow-x-hidden">
 
     <!-- NAV -->
     <nav class="bg-black/80 backdrop-blur-md fixed w-full z-50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="/" class="flex items-center gap-3">
-                <img src="../assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="h-10">
-                <span class="text-2xl font-bold">KEVYUCA</span>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-2">
+            <a href="/" class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <img src="../assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="h-8 sm:h-10 w-auto">
+                <span class="text-lg sm:text-2xl font-bold tracking-wide">KEVYUCA</span>
             </a>
-            <div class="flex gap-8 text-lg">
-                <a href="/" class="hover:text-sky-400">Inicio</a>
-                <a href="/kevo-i" class="hover:text-sky-400">Kevo-I</a>
-                <a href="/ferrumvelum" class="hover:text-sky-400">Ferrum Velum</a>
+            <div class="flex gap-3 sm:gap-8 text-xs sm:text-lg font-medium">
+                <a href="/" class="hover:text-sky-400 transition whitespace-nowrap">Inicio</a>
+                <a href="/kevo-i" class="hover:text-sky-400 transition whitespace-nowrap">Kevo-I</a>
+                <a href="/ferrumvelum" class="hover:text-sky-400 transition whitespace-nowrap">Ferrum Velum</a>
             </div>
         </div>
     </nav>
 
-    <section class="pt-32 pb-20 bg-gradient-to-b from-black to-zinc-900 text-center">
-        <h1 class="text-6xl font-bold mb-4">Kevo-I</h1>
-        <p class="text-2xl text-amber-400">Música • Partituras • Descargas</p>
+    <!-- HEADER -->
+    <section class="pt-28 sm:pt-32 pb-14 sm:pb-20 px-4 bg-gradient-to-b from-black to-zinc-900 text-center">
+        <h1 class="text-4xl sm:text-6xl font-bold mb-3 sm:mb-4">Kevo-I</h1>
+        <p class="text-base sm:text-2xl text-amber-400">Música • Partituras • Descargas</p>
     </section>
 
     <!-- DESCARGAS -->
-    <section class="py-20">
-        <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">Descarga las Partituras</h2>
-                        <a href="/assets/The Story of Gustavo.rar" download>
-    The Story of Gustavo
-</a>
-            <a href="/assets/Oh, my love.rar" download>
-    Oh, my love
-</a>
-            <a href="/assets/(Not) Bet.rar" download>
-    (Not) Bet
-</a>
-            <a href="/assets/LAZY.rar" download>
-    LAZY
-                
-</a>
-            <a href="/assets/Symphony for Agony.rar" download>
-    Symphony for Agony
-</a>
-            <a href="/assets/Lullaby for the End of the World.rar" download>
-    Lullaby for the End of the World
-</a>
-            <a href="/assets/[[TITLE NOT INSERTED]].rar" download>
-    [[TITLE NOT INSERTED]]
-</a>
-            <a href="/assets/INCOMPREHENSIBLE.rar" download>
-    INCOMPREHENSIBLE
-</a>
-            <a href="/assets/My Finale.rar" download>
-    My Finale
-                <a href="/assets/The Musician Who Can't Perform.rar" download>
-    The Musician Who Can't Perform
-</a>
+    <section class="py-14 sm:py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 class="text-2xl sm:text-4xl font-bold text-center mb-8 sm:mb-12">Descarga las Partituras</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <a href="/assets/The Story of Gustavo.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">The Story of Gustavo</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/Oh, my love.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">Oh, my love</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/(Not) Bet.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">(Not) Bet</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/LAZY.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">LAZY</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/Symphony for Agony.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">Symphony for Agony</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/Lullaby for the End of the World.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">Lullaby for the End of the World</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/[[TITLE NOT INSERTED]].rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">[[TITLE NOT INSERTED]]</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/INCOMPREHENSIBLE.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">INCOMPREHENSIBLE</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/My Finale.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">My Finale</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+
+                <a href="/assets/The Musician Who Can't Perform.rar" download class="flex items-center justify-between gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 px-4 sm:px-5 py-4 rounded-xl transition">
+                    <span class="font-medium text-sm sm:text-base break-words">The Musician Who Can't Perform</span>
+                    <i class="fas fa-download text-sky-400 shrink-0"></i>
+                </a>
+            </div>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer class="bg-black py-12">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex gap-8 text-4xl">
-                <a href="https://x.com/Kevo_I_" target="_blank" class="hover:text-amber-400"><i class="fab fa-x-twitter"></i></a>
-                <a href="https://www.youtube.com/@Kevo_Ia" target="_blank" class="hover:text-amber-400"><i class="fab fa-youtube"></i></a>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex gap-6 sm:gap-8 text-2xl sm:text-4xl">
+                <a href="https://x.com/Kevo_I_" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.youtube.com/@Kevo_Ia" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition"><i class="fab fa-youtube"></i></a>
             </div>
-            <p class="text-zinc-500">KEVYUCAAAA, kevokevokevokevokevooooooo</p>
+            <p class="text-zinc-500 text-xs sm:text-sm break-words text-center md:text-right max-w-full">
+                kevokevokevokevokevooooooo
+            </p>
         </div>
     </footer>
 
