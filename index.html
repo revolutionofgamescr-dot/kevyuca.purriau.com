@@ -279,8 +279,15 @@
             const heroToucanBtn = document.getElementById('hero-toucan-btn');
             if (!heroToucanBtn) return;
 
+            const flySoundSrc = 'assets/sounds/toucan-fly.mp3';
+
             heroToucanBtn.addEventListener('click', () => {
                 heroToucanBtn.classList.add('toucan-is-flying');
+
+                if (flySoundSrc) {
+                    const flyAudio = new Audio(flySoundSrc);
+                    flyAudio.play().catch(() => {});
+                }
             }, { once: true });
         })();
     </script>
