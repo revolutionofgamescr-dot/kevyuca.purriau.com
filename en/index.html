@@ -4,6 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KevYuca</title>
+    <meta property="og:title" content="KevYuca" />
+<meta property="og:description" content="We are a Indie Videogame Studio based on Costa Rica. :3 " />
+<meta property="og:url" content="https://kevyuca.purriau.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://kevyuca.purriau.com/assets/images/logo-kevyuca.png" />
+<meta name="theme-color" content="#010101" />
+<meta name="twitter:card" content="summary_large_image" />
+    <!-- DETECCIÓN AUTOMÁTICA DE IDIOMA -->
+    <script>
+        (function() {
+            const userLang = navigator.language || navigator.userLanguage || 'en';
+            const isSpanish = userLang.startsWith('es');
+
+            if (!isSpanish) {
+                if (!window.location.pathname.startsWith('/en')) {
+                    window.location.href = '/en' + window.location.pathname;
+                }
+            }
+        })();
+    </script>
+
     <meta name="google-site-verification" content="sHJsmC_EDBNW_0L-QPgLCbrx58Ge3Lqi5YWJiXiGISA" />
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="apple-touch-icon" href="../favicon.png">
@@ -12,7 +33,41 @@
     <style>
         .banner {
             background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
-                        url('../../assets/images/logo-kevyuca.png') center/cover no-repeat;
+                        url('../assets/images/logo-kevyuca.png') center/cover no-repeat;
+        }
+
+        @keyframes toucanWingFlap {
+            0%, 100% {
+                transform: rotate(0deg) scaleY(1);
+            }
+            50% {
+                transform: rotate(-32deg) scaleY(0.82);
+            }
+        }
+
+        @keyframes toucanFlyToTopCorner {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            18% {
+                transform: translate3d(14px, -12px, 0) rotate(6deg) scale(1.04);
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(72vw, -65vh, 0) rotate(26deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        .toucan-is-flying {
+            animation: toucanFlyToTopCorner 1.35s cubic-bezier(0.35, 0.05, 0.75, 0.45) forwards;
+            pointer-events: none;
+        }
+
+        .toucan-is-flying .toucan-wing-img {
+            opacity: 1;
+            animation: toucanWingFlap 0.13s ease-in-out infinite;
         }
     </style>
 </head>
@@ -22,29 +77,52 @@
     <nav class="bg-black/80 backdrop-blur-md fixed w-full z-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-2">
             <a href="/" class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <img src="../../assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="h-8 sm:h-10 w-auto">
+                <img src="../assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="h-8 sm:h-10 w-auto">
                 <span class="text-lg sm:text-2xl font-bold tracking-wide">KEVYUCA</span>
             </a>
             <div class="flex gap-3 sm:gap-8 text-xs sm:text-lg font-medium">
-                <a href="/en" class="hover:text-sky-400 transition whitespace-nowrap">Home</a>
-                <a href="/en/kevo-i" class="hover:text-sky-400 transition whitespace-nowrap">Kevo I</a>
-                <a href="/en/ferrumvelum" class="hover:text-sky-400 transition whitespace-nowrap">Ferrum Velum</a>
+                <a href="en/" class="hover:text-sky-400 transition whitespace-nowrap">Inicio</a>
+                <a href="en/kevo-i" class="hover:text-sky-400 transition whitespace-nowrap">Kevo I</a>
+                <a href="en/ferrumvelum" class="hover:text-sky-400 transition whitespace-nowrap">Ferrum Velum</a>
             </div>
         </div>
     </nav>
 
-    <!-- BANNER -->
+            <!-- BANNER -->
     <section class="banner min-h-screen flex items-center justify-center text-center pt-24 pb-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 w-full">
-            <img src="../assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="mx-auto h-24 sm:h-40 w-auto mb-6 sm:mb-8">
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-6 sm:mb-8 select-none">
+                <!-- Texto KevYuca (queda solo tras volar el tucán) -->
+                <img src="../assets/images/kevyuca-text.png"
+                     alt="KevYuca"
+                     class="h-14 sm:h-24 md:h-28 w-auto object-contain pointer-events-none">
+
+                <!-- Botón del tucán separado -->
+                <button type="button"
+                        id="hero-toucan-btn"
+                        aria-label="Hacer volar al tucán"
+                        class="relative inline-flex items-center justify-center cursor-pointer focus:outline-none">
+                    <!-- Ala que aparece y aletea al hacer clic -->
+<img src="../assets/images/toucan-wing.png"
+     alt=""
+     aria-hidden="true"
+     style="top: 13px; left: -24px"
+     class="toucan-wing-img opacity-0 transition-opacity duration-100 absolute -left-3 sm:-left-4 w-10 sm:w-14 h-auto origin-bottom-right pointer-events-none">
+                    <!-- Cabeza del tucán -->
+                    <img src="../assets/images/toucan-head.png"
+                         alt="Tucán"
+                         class="h-14 sm:h-24 md:h-28 w-auto object-contain pointer-events-none">
+                </button>
+            </div>
+
             <h1 class="text-3xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                Hello! Welcome to KevYuca
+                Hi! Welcome to Kevyuca
             </h1>
             <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center mt-8 sm:mt-12">
-                <a href="/kevo-i" class="bg-sky-500 hover:bg-amber-600 text-black font-bold text-lg sm:text-2xl px-8 sm:px-12 py-4 sm:py-6 rounded-2xl transition">
+                <a href="en/kevo-i" class="bg-sky-500 hover:bg-amber-600 text-black font-bold text-lg sm:text-2xl px-8 sm:px-12 py-4 sm:py-6 rounded-2xl transition">
                     Kevo I
                 </a>
-                <a href="/ferrumvelum" class="bg-white hover:bg-gray-200 text-black font-bold text-lg sm:text-2xl px-8 sm:px-12 py-4 sm:py-6 rounded-2xl transition">
+                <a href="en/ferrumvelum" class="bg-white hover:bg-gray-200 text-black font-bold text-lg sm:text-2xl px-8 sm:px-12 py-4 sm:py-6 rounded-2xl transition">
                     Ferrum Velum
                 </a>
             </div>
@@ -56,7 +134,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <h2 class="text-2xl sm:text-4xl font-bold mb-6 sm:mb-8">What are we?</h2>
             <p class="text-base sm:text-xl leading-relaxed text-zinc-200">
-                We are a Indie Videogame Studio based on Costa Rica. :3 Although the idea of this project started since years ago, until recently we started to do it seriously. We hope you'll enjoy our future content.
+                 We are a Indie Videogame Studio based on Costa Rica. :3 Although the idea of this project started since years ago, until recently we started to do it seriously. We hope you'll enjoy our future content.
             </p>
         </div>
     </section>
@@ -64,7 +142,7 @@
 <!-- EQUIPO -->
     <section class="py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 class="text-2xl sm:text-4xl font-bold text-center mb-10 sm:mb-12">Our Team</h2>
+            <h2 class="text-2xl sm:text-4xl font-bold text-center mb-10 sm:mb-12">Our team</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto">
 
                 <!-- Miembro 1 -->
@@ -97,7 +175,7 @@
     <section class="py-16 sm:py-20 bg-zinc-900">
         <div class="max-w-xl mx-auto px-4 sm:px-6 text-center">
             <h2 class="text-2xl sm:text-4xl font-bold mb-4">JOIN OUR NEWSLETTER</h2>
-            <p class="mb-8 text-zinc-300">To receive news about our projects</p>
+            <p class="mb-8 text-zinc-300">To receive news about our projects.</p>
             <form action="https://formspree.io/f/xjgjbzkl" method="POST" class="flex flex-col sm:flex-row gap-3">
                 <input type="email" name="email" placeholder="tu@email.com" required
                        class="w-full flex-1 px-5 py-4 sm:px-6 sm:py-5 bg-zinc-800 rounded-2xl text-base focus:outline-none focus:ring-2 focus:ring-amber-500">
@@ -194,6 +272,16 @@
                     }
                 });
             });
+        })();
+    </script>
+    <script>
+        (function() {
+            const heroToucanBtn = document.getElementById('hero-toucan-btn');
+            if (!heroToucanBtn) return;
+
+            heroToucanBtn.addEventListener('click', () => {
+                heroToucanBtn.classList.add('toucan-is-flying');
+            }, { once: true });
         })();
     </script>
 </body>
