@@ -362,18 +362,30 @@
             });
         })();
     </script>
-    <script>
+<script>
         (function() {
             const heroToucanBtn = document.getElementById('hero-toucan-btn');
             if (!heroToucanBtn) return;
 
+            const wingImg = heroToucanBtn.querySelector('.toucan-wing-img');
+            if (wingImg && wingImg.getAttribute('src')) {
+                const preloadWing = new Image();
+                preloadWing.src = wingImg.getAttribute('src');
+            }
+
             const flySoundSrc = 'assets/sounds/toucan-fly.mp3';
+            const flyAudio = flySoundSrc ? new Audio(flySoundSrc) : null;
+
+            if (flyAudio) {
+                flyAudio.preload = 'auto';
+                flyAudio.load();
+            }
 
             heroToucanBtn.addEventListener('click', () => {
                 heroToucanBtn.classList.add('toucan-is-flying');
 
-                if (flySoundSrc) {
-                    const flyAudio = new Audio(flySoundSrc);
+                if (flyAudio) {
+                    flyAudio.currentTime = 0;
                     flyAudio.play().catch(() => {});
                 }
             }, { once: true });
