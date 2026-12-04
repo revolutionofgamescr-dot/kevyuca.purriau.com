@@ -449,5 +449,44 @@
         });
     })();
     </script>
+    <script>
+    (function() {
+        const letters = document.querySelectorAll('.mm-letter');
+        const audioCache = new Map();
+
+        const getPreloadedAudio = (src) => {
+            if (!src) return null;
+            if (!audioCache.has(src)) {
+                const audio = new Audio(src);
+                audio.preload = 'auto';
+                audio.load();
+                audioCache.set(src, audio);
+            }
+            return audioCache.get(src);
+        };
+
+        // Precargar todos los sonidos de las letras al inicio
+        letters.forEach((btn) => {
+            getPreloadedAudio(btn.getAttribute('data-sound'));
+            getPreloadedAudio(btn.getAttribute('data-sound-out'));
+            getPreloadedAudio(btn.getAttribute('data-sound-back'));
+        });
+
+        const playSound = (src) => {
+            const baseAudio = getPreloadedAudio(src);
+            if (!baseAudio) return;
+
+            // Si ya está sonando, clonar permite dispararlo de nuevo sin cortar ni esperar
+            const instance = baseAudio.readyState >= 2
+                ? baseAudio.cloneNode()
+                : baseAudio;
+
+            instance.currentTime = 0;
+            instance.play().catch(() => {});
+        };
+
+        // ... resto de tu lógica de stretchToEdge y listeners ...
+    })();
+</script>
 </body>
 </html>
