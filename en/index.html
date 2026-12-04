@@ -26,14 +26,14 @@
     </script>
 
     <meta name="google-site-verification" content="sHJsmC_EDBNW_0L-QPgLCbrx58Ge3Lqi5YWJiXiGISA" />
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="icon" type="image/png" href=" ../favicon.png">
     <link rel="apple-touch-icon" href="../favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-        <style>
+    <style>
         .banner {
             background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
-                        url('assets/images/logo-kevyuca.png') center/cover no-repeat;
+                        url('../assets/images/logo-kevyuca.png') center/cover no-repeat;
         }
 
         @keyframes toucanWingFlap {
@@ -96,14 +96,14 @@
     .anim-squash { animation: letterSquash 0.4s ease-out; }
     .anim-flip-pointy { animation: letterFlipPointy 0.65s ease-in-out; }
     .anim-pulse { animation: letterPulse 0.3s ease-out; }
-        </style>
+    </style>
 </head>
 <body class="bg-zinc-700 text-white overflow-x-hidden">
 
     <!-- NAV -->
     <nav class="bg-black/80 backdrop-blur-md fixed w-full z-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-2">
-            <a href="/" class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <a href="/en" class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <img src="../assets/images/kevyuca-logo-trans.png" alt="Kevyuca" class="h-8 sm:h-10 w-auto">
                 <span class="text-lg sm:text-2xl font-bold tracking-wide">KEVYUCA</span>
             </a>
@@ -115,7 +115,75 @@
         </div>
     </nav>
 
-                    <img src="assets/images/letter-a.png" alt="A" class="h-12 sm:h-20 w-auto pointer-events-none">
+            <!-- BANNER -->
+    <section class="banner min-h-screen flex items-center justify-center text-center pt-24 pb-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 w-full">
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-6 sm:mb-8 select-none">
+                <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-6 sm:mb-8 select-none scale-110 sm:scale-125 origin-center">
+                <!-- Texto KevYuca (queda solo tras volar el tucán) -->
+                <div class="inline-flex items-end justify-center gap-0.5 sm:gap-1 select-none">
+                    <div class="inline-flex items-end justify-center gap-0.5 sm:gap-1">
+    <!-- K -->
+    <button type="button"
+            data-letter="K"
+            data-sound-out="../assets/sounds/k-out.mp3"
+            data-sound-back="../assets/sounds/k-back.mp3"
+            class="mm-letter cursor-pointer focus:outline-none">
+        <img src="../assets/images/letter-k.png" alt="K" class="h-12 sm:h-20 w-auto pointer-events-none">
+    </button>
+
+    <!-- e -->
+    <button type="button"
+            data-letter="e"
+            data-anim="anim-pulse"
+            data-sound="../assets/sounds/e-sound.mp3"
+            class="mm-letter cursor-pointer focus:outline-none">
+        <img src="../assets/images/letter-e.png" alt="e" class="h-12 sm:h-20 w-auto pointer-events-none">
+    </button>
+
+    <!-- v -->
+    <button type="button"
+            data-letter="v"
+            data-anim="anim-flip-pointy"
+            data-sound="../assets/sounds/v-sound.mp3"
+            class="mm-letter cursor-pointer focus:outline-none">
+        <img src="../assets/images/letter-v.png" alt="v" class="h-12 sm:h-20 w-auto pointer-events-none">
+    </button>
+
+    <!-- Y -->
+    <button type="button"
+            data-letter="Y"
+            data-anim="anim-pulse"
+            data-sound="../assets/sounds/but-why.mp3"
+            class="mm-letter -ml-1.5 sm:-ml-2.5 cursor-pointer focus:outline-none">
+        <img src="../assets/images/letter-y.png" alt="Y" class="h-12 sm:h-20 w-auto pointer-events-none">
+    </button>
+
+    <!-- U (ligeramente a la izquierda para encajar con Y) -->
+    <button type="button"
+            data-letter="U"
+            data-anim="anim-jump"
+            data-sound="../assets/sounds/u-jump.mp3"
+            class="mm-letter -ml-1.5 sm:-ml-2.5 cursor-pointer focus:outline-none">
+        <img src="../assets/images/letter-u.png" alt="U" class="h-12 sm:h-20 w-auto pointer-events-none">
+    </button>
+
+    <!-- c -->
+    <button type="button"
+            data-letter="c"
+            data-anim="anim-squash"
+            data-sound="../assets/sounds/k-out.mp3"
+            class="mm-letter cursor-pointer focus:outline-none">
+        <img src="../assets/images/letter-c.png" alt="c" class="h-12 sm:h-20 w-auto pointer-events-none">
+    </button>
+
+    <!-- A -->
+    <button type="button"
+            data-letter="A"
+            data-sound-out="../assets/sounds/k-out.mp3"
+            data-sound-back="../assets/sounds/k-back.mp3"
+            class="mm-letter cursor-pointer focus:outline-none">
+        <img src="../assets/images/letter-a.png" alt="A" class="h-12 sm:h-20 w-auto pointer-events-none">
     </button>
                     </div>
                 </div>
@@ -123,21 +191,20 @@
             id="hero-toucan-btn"
             aria-label="Hacer volar al tucán"
             class="relative inline-flex items-center justify-center cursor-pointer focus:outline-none">
-        <img src="assets/images/toucan-wing.png"
+        <img src="../assets/images/toucan-wing.png"
              alt=""
              aria-hidden="true"
              style="top: 12px; left: -25px;"
              class="toucan-wing-img opacity-0 transition-opacity duration-100 absolute w-10 sm:w-14 h-auto origin-bottom-right pointer-events-none">
 
-        <img src="assets/images/toucan-head.png"
+        <img src="../assets/images/toucan-head.png"
              alt="Tucán"
              class="h-14 sm:h-24 md:h-28 w-auto object-contain pointer-events-none">
                 </button>
-</div>
             </div>
-
+            </div>
             <h1 class="text-3xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                Hi! Welcome to Kevyuca
+                HI! Welcome to Kevyuca
             </h1>
             <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center mt-8 sm:mt-12">
                 <a href="/en/kevo-i" class="bg-sky-500 hover:bg-sky-700 text-white font-bold text-lg sm:text-2xl px-8 sm:px-12 py-4 sm:py-6 rounded-2xl transition">
@@ -163,7 +230,7 @@
 <!-- EQUIPO -->
     <section class="py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 class="text-2xl sm:text-4xl font-bold text-center mb-10 sm:mb-12">Our team</h2>
+            <h2 class="text-2xl sm:text-4xl font-bold text-center mb-10 sm:mb-12">Our Team</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto">
 
                 <!-- Miembro 1 -->
@@ -300,7 +367,7 @@
             const heroToucanBtn = document.getElementById('hero-toucan-btn');
             if (!heroToucanBtn) return;
 
-            const flySoundSrc = '../assets/sounds/toucan-fly.mp3';
+            const flySoundSrc = 'assets/sounds/toucan-fly.mp3';
 
             heroToucanBtn.addEventListener('click', () => {
                 heroToucanBtn.classList.add('toucan-is-flying');
@@ -312,7 +379,7 @@
             }, { once: true });
         })();
     </script>
-        <script>
+    <script>
     (function() {
         const letters = document.querySelectorAll('.mm-letter');
 
@@ -360,27 +427,4 @@
                 const letter = btn.getAttribute('data-letter');
 
                 if (letter === 'K' || letter === 'A') {
-                    stretchToEdge(
-                        btn,
-                        btn.getAttribute('data-sound-out'),
-                        btn.getAttribute('data-sound-back')
-                    );
-                    return;
-                }
-
-                const animClass = btn.getAttribute('data-anim');
-                const soundSrc = btn.getAttribute('data-sound');
-
-                playSound(soundSrc);
-
-                if (animClass) {
-                    btn.classList.remove(animClass);
-                    void btn.offsetWidth;
-                    btn.classList.add(animClass);
-                }
-            });
-        });
-    })();
-        </script>
-</body>
-</html>
+                
