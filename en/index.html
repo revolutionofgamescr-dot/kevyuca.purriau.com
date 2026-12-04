@@ -427,4 +427,27 @@
                 const letter = btn.getAttribute('data-letter');
 
                 if (letter === 'K' || letter === 'A') {
-                
+                    stretchToEdge(
+                        btn,
+                        btn.getAttribute('data-sound-out'),
+                        btn.getAttribute('data-sound-back')
+                    );
+                    return;
+                }
+
+                const animClass = btn.getAttribute('data-anim');
+                const soundSrc = btn.getAttribute('data-sound');
+
+                playSound(soundSrc);
+
+                if (animClass) {
+                    btn.classList.remove(animClass);
+                    void btn.offsetWidth;
+                    btn.classList.add(animClass);
+                }
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
